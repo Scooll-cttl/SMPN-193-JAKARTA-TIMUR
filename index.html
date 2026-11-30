@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Ujian Aman - Cazbox Style</title>
+    <!-- Link ke CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN (SERVER 1) -->
+    <div id="login-section" class="container active">
+        <div class="glass-card">
+            <div class="logo-area">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h1>Portal Ujian</h1>
+                <p>Silakan masuk dengan akun yang diberikan</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Nama Lengkap / NISN" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Kata Sandi" required>
+                </div>
+                <button type="submit" class="btn-login">MASUK RUANGAN</button>
+            </form>
+            <p id="error-msg" class="hidden">Akun diblokir atau salah!</p>
+        </div>
+        
+        <!-- Animasi Background -->
+        <div class="bg-shape shape1"></div>
+        <div class="bg-shape shape2"></div>
+    </div>
+
+    <!-- HALAMAN UJIAN (SERVER 2) -->
+    <div id="exam-section" class="hidden">
+        <div class="top-bar">
+            <span id="user-display">Peserta: -</span>
+            <div class="timer"><i class="fa-regular fa-clock"></i> 00:00:00</div>
+        </div>
+
+        <div class="exam-content">
+            <h2>Soal Nomor 1</h2>
+            <p class="question-text">Apa ibu kota negara Indonesia yang baru?</p>
+            
+            <div class="options">
+                <label class="option-card">
+                    <input type="radio" name="answer" value="A">
+                    <span>A. Jakarta</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="answer" value="B">
+                    <span>B. Nusantara</span>
+                </label>
+                <label class="option-card">
+                    <input type="radio" name="answer" value="C">
+                    <span>C. Bandung</span>
+                </label>
+            </div>
+            
+            <button class="btn-next">Selanjutnya</button>
+        </div>
+
+        <!-- Overlay Peringatan jika mencoba keluar -->
+        <div id="warning-overlay" class="hidden">
+            <div class="warning-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h2>JANGAN KELUAR!</h2>
+                <p>Anda terdeteksi meninggalkan halaman ujian.</p>
+                <button onclick="resumeExam()">Lanjutkan Ujian</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Alarm (Suara Sirine) -->
+    <!-- Menggunakan link audio eksternal contoh -->
+    <audio id="alarm-sound" loop>
+        <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+    </audio>
+
+    <!-- Link ke JS -->
+    <script src="login.js"></script>
+</body>
+</html>
