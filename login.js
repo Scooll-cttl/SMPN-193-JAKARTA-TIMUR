@@ -1,28 +1,35 @@
+// Data Pengguna
+const users = [
+  { username: 'admin', password: 'admin123', name: 'Administrator' },
+  { username: 'guru', password: 'guru123', name: 'Bapak/Ibu Guru' },
+  { username: 'siswa', password: 'siswa123', name: 'Peserta Didik' }
+];
 
-const loginForm = document.getElementById("loginForm");
-const message = document.getElementById("message");
+// Riwayat blokir
+window.blockedUsers = JSON.parse(localStorage.getItem('blockedUsers') || '{}');
 
-loginForm.addEventListener("submit", function(event) {
-  event.preventDefault();
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const server = document.getElementById('serverChoice').value;
 
-  const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value;
-
-  // Login demo administrator
-  if (username === "admin" && password === "Admin@12345") {
-    sessionStorage.setItem("examguard_admin_name", "Administrator");
-    sessionStorage.setItem("examguard_role", "admin");
-
-    message.style.color = "#00eaff";
-    message.textContent = "Login berhasil! Mengalihkan...";
-
-    setTimeout(() => {
-      window.location.href = "server1/index.html";
-    }, 700);
-
+  // Cek blokir
+  if (window.blockedUsers[username]) {
+    alert('🚫 Akun Anda telah diblokir karena keluar dari sistem!');
     return;
   }
 
-  message.style.color = "#ff7777";
-  message.textContent = "Username atau password salah!";
+  // Cek akun
+  const user = users.find(u => u.username === username && u.password === password);
+  if (!user) {
+    alert('❌ Nama pengguna atau kata sandi salah!');
+    return;
+  }
+
+  // Simpan sesi
+  sessionStorage.setItem('currentUser', JSON.stringify(user));
+  sessionStorage.setItem('serverType', server);
+  window.location.href = server + '.html';
 });
