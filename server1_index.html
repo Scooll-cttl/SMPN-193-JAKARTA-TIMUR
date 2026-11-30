@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamGuard — Server 01</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#05090d;
+  --panel:rgba(8,18,25,.78);
+  --line:rgba(82,255,190,.16);
+  --green:#63ffc0;
+  --cyan:#48d9ff;
+  --red:#ff6878;
+  --yellow:#ffd66b;
+  --text:#e9fff8;
+  --muted:#7faaa0;
+}
+
+body{
+  min-height:100vh;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(38,255,170,.08),transparent 30%),
+    radial-gradient(circle at 85% 25%,rgba(40,180,255,.08),transparent 30%),
+    linear-gradient(135deg,#030609,#071017 55%,#020507);
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.13;
+  background-image:
+    linear-gradient(rgba(100,255,200,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(100,255,200,.08) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,
+input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+/* HEADER */
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  height:76px;
+  padding:0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(3,9,13,.86);
+  backdrop-filter:blur(18px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.logo{
+  width:42px;
+  height:42px;
+  border:1px solid rgba(99,255,192,.6);
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font-weight:900;
+  letter-spacing:-2px;
+  box-shadow:0 0 24px rgba(70,255,180,.12);
+}
+
+.brand-title{
+  font-weight:900;
+  letter-spacing:3px;
+  font-size:15px;
+}
+
+.brand-sub{
+  margin-top:4px;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.online-pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 12px;
+  border:1px solid rgba(99,255,192,.2);
+  background:rgba(99,255,192,.05);
+  color:var(--green);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+.logout{
+  border:1px solid rgba(255,104,120,.25);
+  background:rgba(255,104,120,.06);
+  color:#ff9ca7;
+  padding:9px 13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* MAIN */
+
+.container{
+  width:min(1440px,94%);
+  margin:0 auto;
+  padding:32px 0 55px;
+}
+
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:20px;
+  margin-bottom:24px;
+}
+
+.kicker{
+  color:var(--green);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:clamp(30px,5vw,58px);
+  letter-spacing:-2px;
+  line-height:.95;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:12px;
+  max-width:700px;
+  line-height:1.6;
+  font-size:13px;
+}
+
+.server-state{
+  min-width:210px;
+  padding:16px;
+  border:1px solid var(--line);
+  background:rgba(10,23,30,.55);
+}
+
+.server-state .label{
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+.server-state strong{
+  display:block;
+  color:var(--green);
+  margin-top:7px;
+  letter-spacing:1px;
+  font-size:14px;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-bottom:20px;
+}
+
+.stat{
+  position:relative;
+  min-height:125px;
+  padding:19px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(9,24,31,.85),rgba(5,12,17,.7));
+  overflow:hidden;
+}
+
+.stat:after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-50px;
+  top:-50px;
+  border-radius:50%;
+  background:rgba(99,255,192,.05);
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.stat-number{
+  margin-top:12px;
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.stat:nth-child(2) .stat-number{
+  color:var(--green);
+}
+
+.stat:nth-child(3) .stat-number{
+  color:var(--cyan);
+}
+
+.stat:nth-child(4) .stat-number{
+  color:var(--red);
+}
+
+/* GRID */
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1.55fr;
+  gap:20px;
+}
+
+.panel{
+  border:1px solid var(--line);
+  background:var(--panel);
+  box-shadow:0 15px 60px rgba(0,0,0,.2);
+}
+
+.panel-head{
+  min-height:62px;
+  padding:16px 18px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.panel-title{
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.panel-sub{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+.panel-body{
+  padding:18px;
+}
+
+/* FORM */
+
+.create-form{
+  display:grid;
+  gap:12px;
+}
+
+.field{
+  display:grid;
+  gap:7px;
+}
+
+.field label{
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.field input{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid rgba(99,255,192,.16);
+  outline:none;
+  color:var(--text);
+  background:#061016;
+  border-radius:0;
+}
+
+.field input:focus{
+  border-color:rgba(99,255,192,.55);
+  box-shadow:0 0 0 2px rgba(99,255,192,.04);
+}
+
+.primary{
+  margin-top:3px;
+  padding:14px;
+  border:1px solid rgba(99,255,192,.55);
+  color:#03100b;
+  background:var(--green);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.primary:hover{
+  box-shadow:0 0 25px rgba(99,255,192,.25);
+}
+
+.msg{
+  min-height:17px;
+  font-size:10px;
+}
+
+/* SECURITY BOX */
+
+.security{
+  margin-top:18px;
+  padding:14px;
+  border:1px dashed rgba(72,217,255,.22);
+  background:rgba(72,217,255,.025);
+}
+
+.security-row{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:10px;
+}
+
+.security-row:last-child{
+  border-bottom:0;
+}
+
+.security-row span:first-child{
+  color:var(--muted);
+}
+
+.good{
+  color:var(--green);
+}
+
+.info{
+  color:var(--cyan);
+}
+
+/* TABLE */
+
+.table-wrap{
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,
+td{
+  padding:14px 12px;
+  text-align:left;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  font-size:10px;
+}
+
+th{
+  color:#6f938b;
+  font-size:8px;
+  letter-spacing:1.5px;
+  font-weight:900;
+}
+
+td{
+  color:#cde9e1;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 8px;
+  border:1px solid;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.status:before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+}
+
+.status.active{
+  color:var(--green);
+  border-color:rgba(99,255,192,.2);
+  background:rgba(99,255,192,.04);
+}
+
+.status.active:before,
+.status.live:before{
+  background:var(--green);
+  box-shadow:0 0 8px var(--green);
+}
+
+.status.live{
+  color:var(--cyan);
+  border-color:rgba(72,217,255,.25);
+  background:rgba(72,217,255,.04);
+}
+
+.status.blocked{
+  color:var(--red);
+  border-color:rgba(255,104,120,.25);
+  background:rgba(255,104,120,.04);
+}
+
+.status.blocked:before{
+  background:var(--red);
+}
+
+.actions button{
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);
+  color:#d6ebe5;
+  padding:7px 9px;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.actions button:hover{
+  border-color:rgba(99,255,192,.4);
+}
+
+/* LOGS */
+
+.log-panel{
+  margin-top:20px;
+}
+
+.logs{
+  max-height:310px;
+  overflow:auto;
+}
+
+.log{
+  display:grid;
+  grid-template-columns:145px 1fr;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  font-size:10px;
+  color:#c6ddd7;
+}
+
+.log:last-child{
+  border-bottom:0;
+}
+
+.log b{
+  color:#6d9289;
+  font-weight:700;
+}
+
+.refresh{
+  border:1px solid rgba(72,217,255,.25);
+  background:rgba(72,217,255,.04);
+  color:var(--cyan);
+  padding:8px 11px;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.empty{
+  padding:20px 0;
+  color:#65847e;
+  font-size:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:650px){
+  .topbar{
+    height:auto;
+    min-height:70px;
+    padding:13px 15px;
+  }
+
+  .online-pill{
+    display:none;
+  }
+
+  .container{
+    width:92%;
+    padding-top:24px;
+  }
+
+  .hero{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .server-state{
+    width:100%;
+  }
+
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stat{
+    min-height:105px;
+  }
+
+  .stat-number{
+    font-size:28px;
+  }
+
+  .log{
+    grid-template-columns:1fr;
+    gap:4px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="brand">
+    <div class="logo">EG</div>
+
+    <div>
+      <div class="brand-title">EXAMGUARD</div>
+      <div class="brand-sub">SERVER 01 • CONTROL CENTER</div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+
+    <div class="online-pill">
+      <span class="dot"></span>
+      SYSTEM ONLINE
+    </div>
+
+    <button id="logout" class="logout">
+      LOGOUT
+    </button>
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+  <section class="hero">
+
+    <div>
+      <div class="kicker">ADMINISTRATOR ACCESS / SERVER 01</div>
+
+      <h1>Control Center</h1>
+
+      <p>
+        Kelola akun peserta, pantau aktivitas ujian,
+        dan lihat status keamanan ExamGuard secara real-time.
+      </p>
+    </div>
+
+    <div class="server-state">
+      <div class="label">AUTHENTICATED AS</div>
+      <strong id="adminName">ADMINISTRATOR</strong>
+    </div>
+
+  </section>
+
+
+  <!-- STATISTICS -->
+
+  <section class="stats">
+
+    <div class="stat">
+      <div class="stat-label">TOTAL PESERTA</div>
+      <div class="stat-number" id="total">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">AKUN AKTIF</div>
+      <div class="stat-number" id="active">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">SEDANG UJIAN</div>
+      <div class="stat-number" id="online">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">DIBLOKIR</div>
+      <div class="stat-number" id="blocked">0</div>
+    </div>
+
+  </section>
+
+
+  <section class="grid">
+
+    <!-- CREATE ACCOUNT -->
+
+    <section class="panel">
+
+      <div class="panel-head">
+
+        <div>
+          <div class="panel-title">CREATE PARTICIPANT</div>
+          <div class="panel-sub">BUAT AKUN PESERTA BARU</div>
+        </div>
+
+      </div>
+
+      <div class="panel-body">
+
+        <form id="createForm" class="create-form">
+
+          <div class="field">
+            <label>NAMA PESERTA</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Nama lengkap"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label>USERNAME</label>
+            <input
+              id="username"
+              type="text"
+              placeholder="Username peserta"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label>PASSWORD</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Password peserta"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <button class="primary" type="submit">
+            + BUAT AKUN PESERTA
+          </button>
+
+          <div id="createMsg" class="msg"></div>
+
+        </form>
+
+
+        <div class="security">
+
+          <div class="security-row">
+            <span>Authentication</span>
+            <span class="good">ACTIVE</span>
+          </div>
+
+          <div class="security-row">
+            <span>Account database</span>
+            <span class="info">LOCAL STORAGE</span>
+          </div>
+
+          <div class="security-row">
+            <span>Monitoring</span>
+            <span class="good">ENABLED</span>
+          </div>
+
+          <div class="security-row">
+            <span>Server channel</span>
+            <span class="good">READY</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PARTICIPANTS -->
+
+    <section class="panel">
+
+      <div class="panel-head">
+
+        <div>
+          <div class="panel-title">PARTICIPANT MONITOR</div>
+          <div class="panel-sub">STATUS AKUN DAN SESI UJIAN</div>
+        </div>
+
+        <button id="refresh" class="refresh">
+          REFRESH
+        </button>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>NAMA</th>
+              <th>USERNAME</th>
+              <th>STATUS</th>
+              <th>LOGIN TERAKHIR</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody id="rows">
+            <tr>
+              <td colspan="5">
+                Memuat data peserta...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- SECURITY LOG -->
+
+  <section class="panel log-panel">
+
+    <div class="panel-head">
+
+      <div>
+        <div class="panel-title">SECURITY ACTIVITY LOG</div>
+        <div class="panel-sub">AKTIVITAS TERBARU SISTEM</div>
+      </div>
+
+      <div class="online-pill">
+        <span class="dot"></span>
+        LIVE
+      </div>
+
+    </div>
+
+    <div class="panel-body">
+
+      <div id="logs" class="logs">
+        <div class="empty">
+          Memuat security log...
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script src="admin.js"></script>
+
+</body>
+</html>
