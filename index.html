@@ -1,146 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ExamGuard — Secure Examination</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
-body{
- font-family:Arial,Helvetica,sans-serif;
- color:#eaffff;
- background:#02070b;
- display:flex;align-items:center;justify-content:center;
- position:relative;
-}
-canvas{position:fixed;inset:0;width:100%;height:100%;opacity:.45}
-.grid{
- position:fixed;inset:-50%;
- background-image:linear-gradient(rgba(0,220,255,.07) 1px,transparent 1px),
- linear-gradient(90deg,rgba(0,220,255,.07) 1px,transparent 1px);
- background-size:42px 42px;
- transform:perspective(500px) rotateX(60deg) translateY(18%);
- animation:gridMove 7s linear infinite;
-}
-@keyframes gridMove{to{transform:perspective(500px) rotateX(60deg) translateY(23%)}}
-.glow{position:fixed;width:420px;height:420px;border-radius:50%;background:#00d9ff18;filter:blur(80px);top:-150px;right:-120px}
-.glow2{position:fixed;width:360px;height:360px;border-radius:50%;background:#0077ff12;filter:blur(80px);bottom:-180px;left:-120px}
-.wrap{width:min(1050px,92vw);position:relative;z-index:2}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:55px}
-.brand{display:flex;align-items:center;gap:13px}
-.logo{
- width:52px;height:52px;border:1px solid #27e7ff;border-radius:15px;
- display:grid;place-items:center;font-weight:900;color:#8ff8ff;
- box-shadow:0 0 30px #00d9ff33, inset 0 0 20px #00d9ff12;
-}
-.brand b{display:block;letter-spacing:3px;font-size:16px}
-.brand span{display:block;color:#5c8792;font-size:9px;letter-spacing:2px;margin-top:4px}
-.status{font-size:9px;color:#63ffc0;border:1px solid #175945;padding:9px 13px;border-radius:30px;letter-spacing:1px}
-.status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#63ffc0;box-shadow:0 0 10px #63ffc0;margin-right:7px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}
-.eyebrow{font-size:10px;letter-spacing:4px;color:#31e5ff;margin-bottom:15px}
-h1{font-size:clamp(42px,8vw,86px);line-height:.9;letter-spacing:-4px}
-h1 em{font-style:normal;color:#45eaff;text-shadow:0 0 35px #00d9ff55}
-.desc{max-width:620px;color:#7897a2;line-height:1.7;font-size:14px;margin:23px 0 28px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-button{
- border:0;border-radius:10px;padding:14px 22px;font-weight:900;
- letter-spacing:1px;cursor:pointer
-}
-.enter{background:linear-gradient(90deg,#00bfd8,#36eaff);color:#001015;box-shadow:0 0 30px #00d9ff20}
-.info{background:#07151c;border:1px solid #214852;color:#b6dce5}
-.card{
- border:1px solid #194552;background:rgba(5,17,24,.78);
- border-radius:22px;padding:25px;backdrop-filter:blur(15px);
- box-shadow:0 0 60px #00d9ff0c
-}
-.card-head{display:flex;justify-content:space-between;margin-bottom:25px}
-.card-head b{font-size:10px;letter-spacing:2px}
-.card-head span{font-size:9px;color:#55ffc0}
-.lines{display:grid;gap:12px}
-.line{height:9px;background:#0b2630;border-radius:20px;overflow:hidden}
-.line i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#087b91,#38eaff);box-shadow:0 0 12px #00d9ff55;animation:load 2s ease-in-out infinite alternate}
-@keyframes load{from{opacity:.5}to{opacity:1}}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:24px}
-.metric{padding:12px;background:#061017;border:1px solid #123640;border-radius:10px}
-.metric small{display:block;color:#557681;font-size:8px}
-.metric b{display:block;margin-top:5px;font-size:14px}
-.footer{margin-top:65px;display:flex;justify-content:space-between;color:#45656e;font-size:9px;letter-spacing:1px}
-@media(max-width:780px){
- .top{margin-bottom:35px}.hero{grid-template-columns:1fr;gap:25px}
- .card{display:none}h1{font-size:55px}.desc{font-size:13px}
- .footer{margin-top:45px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXAMGUARD</title>
+  <meta http-equiv="refresh" content="0;url=login.html">
 </head>
 <body>
-<canvas id="matrix"></canvas>
-<div class="grid"></div><div class="glow"></div><div class="glow2"></div>
-
-<div class="wrap">
-<header class="top">
- <div class="brand">
-  <div class="logo">EG</div>
-  <div><b>EXAMGUARD</b><span>SECURE EXAMINATION SYSTEM</span></div>
- </div>
- <div class="status"><i></i>SYSTEM READY</div>
-</header>
-
-<section class="hero">
- <div>
-  <div class="eyebrow">NEXT-GENERATION EXAM PLATFORM</div>
-  <h1>SECURE<br><em>EXAM.</em></h1>
-  <p class="desc">
-   Sistem ujian digital dengan autentikasi peserta, pemantauan sesi,
-   dan mode ujian terproteksi dalam satu platform.
-  </p>
-  <div class="actions">
-   <button class="enter" onclick="location.href='login.html'">MASUK KE SISTEM →</button>
-   <button class="info" onclick="document.getElementById('about').scrollIntoView()">SYSTEM INFO</button>
-  </div>
- </div>
-
- <div class="card">
-  <div class="card-head"><b>SECURITY MONITOR</b><span>● ONLINE</span></div>
-  <div class="lines">
-   <div class="line"><i style="--w:91%"></i></div>
-   <div class="line"><i style="--w:76%"></i></div>
-   <div class="line"><i style="--w:84%"></i></div>
-   <div class="line"><i style="--w:68%"></i></div>
-   <div class="line"><i style="--w:95%"></i></div>
-  </div>
-  <div class="metrics">
-   <div class="metric"><small>AUTH</small><b>READY</b></div>
-   <div class="metric"><small>MONITOR</small><b>ACTIVE</b></div>
-   <div class="metric"><small>STATUS</small><b>100%</b></div>
-  </div>
- </div>
-</section>
-
-<footer class="footer" id="about">
- <span>EXAMGUARD // SECURE EDUCATION</span>
- <span>v1.0 • PROTECTED SESSION</span>
-</footer>
-</div>
-
-<script>
-const c=document.getElementById("matrix"),x=c.getContext("2d");
-let w,h,cols,drops;
-function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(0).map(()=>Math.random()*h/16)}
-resize();addEventListener("resize",resize);
-function draw(){
- x.fillStyle="rgba(2,7,11,.13)";x.fillRect(0,0,w,h);
- x.font="11px monospace";x.fillStyle="#00cfe033";
- for(let i=0;i<cols;i++){
-  const ch=String.fromCharCode(0x30A0+Math.random()*96);
-  x.fillText(ch,i*16,drops[i]*16);
-  if(drops[i]*16>h&&Math.random()>.975)drops[i]=0;
-  drops[i]+=.55;
- }
- requestAnimationFrame(draw);
-}
-draw();
-</script>
+  <p>Membuka EXAMGUARD...</p>
+  <script>
+    window.location.replace("login.html");
+  </script>
 </body>
 </html>
